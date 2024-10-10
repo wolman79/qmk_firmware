@@ -1,0 +1,9 @@
+https://docs.qmk.fm/cli_commands#qmk-flash
+
+
+
+./util/docker_cmd.sh mk new-keymap -kb keychron/k8_pro/ansi/rgb -km wynand
+./util/docker_cmd.sh qmk compile -kb keychron/k8_pro/ansi/rgb -km wynand
+
+
+
