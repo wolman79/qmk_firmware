@@ -2,8 +2,21 @@ https://docs.qmk.fm/cli_commands#qmk-flash
 
 
 
-./util/docker_cmd.sh mk new-keymap -kb keychron/k8_pro/ansi/rgb -km wynand
+./util/docker_cmd.sh qmk new-keymap -kb keychron/k8_pro/ansi/rgb -km wynand
 ./util/docker_cmd.sh qmk compile -kb keychron/k8_pro/ansi/rgb -km wynand
+./util/docker_cmd.sh qmk json2c keychron_k8_pro_ansi.json
 
+// Configured with https://config.qmk.fm/#/keychron/q3/ansi/LAYOUT_tkl_ansi
+// and generated with:
+https://docs.qmk.fm/other_vscode
+./util/docker_cmd.sh qmk generate-compilation-database -kb keychron/k8_pro/ansi/rgb -km wynand
 
+Ctrl+Shift+P:
+clangd: Download Language Server
+clangd: Restart Language Server
 
+lsusb must show
+
+Bus 005 Device 011: ID 0483:df11 STMicroelectronics STM Device in DFU Mode
+
+./util/docker_cmd.sh qmk compile -kb keychron/k8_pro/ansi/rgb -km wynand

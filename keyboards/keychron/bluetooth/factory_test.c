@@ -204,29 +204,29 @@ bool led_matrix_indicators_user(void) {
 #endif
 
 #ifdef RGB_MATRIX_ENABLE
-bool rgb_matrix_indicators_user(void) {
-    if (factory_reset_ind_state) {
-        backlight_test_mode = BACKLIGHT_TEST_OFF;
-        rgb_matrix_set_color_all(factory_reset_ind_state % 2 ? 0 : 255, 0, 0);
-    } else if (backlight_test_mode) {
-        switch (backlight_test_mode) {
-            case BACKLIGHT_TEST_WHITE:
-                rgb_matrix_set_color_all(255, 255, 255);
-                break;
-            case BACKLIGHT_TEST_RED:
-                rgb_matrix_set_color_all(255, 0, 0);
-                break;
-            case BACKLIGHT_TEST_GREEN:
-                rgb_matrix_set_color_all(0, 255, 0);
-                break;
-            case BACKLIGHT_TEST_BLUE:
-                rgb_matrix_set_color_all(0, 0, 255);
-                break;
-        }
-    }
+// bool rgb_matrix_indicators_user(void) {
+//     if (factory_reset_ind_state) {
+//         backlight_test_mode = BACKLIGHT_TEST_OFF;
+//         rgb_matrix_set_color_all(factory_reset_ind_state % 2 ? 0 : 255, 0, 0);
+//     } else if (backlight_test_mode) {
+//         switch (backlight_test_mode) {
+//             case BACKLIGHT_TEST_WHITE:
+//                 rgb_matrix_set_color_all(255, 255, 255);
+//                 break;
+//             case BACKLIGHT_TEST_RED:
+//                 rgb_matrix_set_color_all(255, 0, 0);
+//                 break;
+//             case BACKLIGHT_TEST_GREEN:
+//                 rgb_matrix_set_color_all(0, 255, 0);
+//                 break;
+//             case BACKLIGHT_TEST_BLUE:
+//                 rgb_matrix_set_color_all(0, 0, 255);
+//                 break;
+//         }
+//     }
 
-    return true;
-}
+//     return true;
+// }
 #endif
 
 void factory_reset_task(void) {
@@ -325,14 +325,15 @@ void factory_test_rx(uint8_t *data, uint8_t length) {
     }
 }
 
-bool dip_switch_update_user(uint8_t index, bool active) {
-    if (report_os_sw_state) {
-#ifdef INVERT_OS_SWITCH_STATE
-        active = !active;
-#endif
-        uint8_t payload[3] = {FACTORY_TEST_CMD_OS_SWITCH, OS_SWITCH, active};
-        factory_test_send(payload, 3);
-    }
+// bool dip_switch_update_user(uint8_t index, bool active) {
+//     if (report_os_sw_state) {
+// #ifdef INVERT_OS_SWITCH_STATE
+//         active = !active;
+// #endif
+//         uint8_t payload[3] = {FACTORY_TEST_CMD_OS_SWITCH, OS_SWITCH, active};
+//         factory_test_send(payload, 3);
+//     }
 
-    return true;
-}
+//     return true;
+// }
+//
