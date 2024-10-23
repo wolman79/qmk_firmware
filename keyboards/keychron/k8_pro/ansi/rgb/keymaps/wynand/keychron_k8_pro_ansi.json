@@ -89,7 +89,7 @@
       "KC_SPC",
       "KC_RGUI",
       "ANY(TG_FN)",
-      "ANY(TG_MOUSE)",
+      "ANY(MO_FN)",
       "KC_RCTL",
       "KC_LEFT",
       "KC_DOWN",
