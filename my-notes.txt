@@ -2,21 +2,30 @@ https://docs.qmk.fm/cli_commands#qmk-flash
 
 
 
+# Initial setup to generate firmware code
 ./util/docker_cmd.sh qmk new-keymap -kb keychron/k8_pro/ansi/rgb -km wynand
-./util/docker_cmd.sh qmk compile -kb keychron/k8_pro/ansi/rgb -km wynand
-./util/docker_cmd.sh qmk json2c keychron_k8_pro_ansi.json
-
-// Configured with https://config.qmk.fm/#/keychron/q3/ansi/LAYOUT_tkl_ansi
-// and generated with:
-https://docs.qmk.fm/other_vscode
 ./util/docker_cmd.sh qmk generate-compilation-database -kb keychron/k8_pro/ansi/rgb -km wynand
 
-Ctrl+Shift+P:
-clangd: Download Language Server
-clangd: Restart Language Server
+https://docs.qmk.fm/other_vscode
 
-lsusb must show
 
-Bus 005 Device 011: ID 0483:df11 STMicroelectronics STM Device in DFU Mode
+Configure the keymap with https://config.qmk.fm/#/keychron/q3/ansi/LAYOUT_tkl_ansi
+First step is to upload keychron_k8_pro_ansi.json to the qmk configurator application
+then generate new keymap with
+./util/docker_cmd.sh qmk json2c keyboards/keychron/k8_pro/ansi/rgb/keymaps/wynand/keychron_k8_pro_ansi.json
+Copy and wrangle the output a bit and place it in keymap.c
 
+First see that the firmware builds successfully
 ./util/docker_cmd.sh qmk compile -kb keychron/k8_pro/ansi/rgb -km wynand
+
+Then you can flast by running this:
+./util/docker_cmd.sh qmk flash -kb keychron/k8_pro/ansi/rgb -km wynand
+
+Now put the device in DFU mode by doing the following:
+Slide the switch toggle to "Off", hold down the "Reset" button under the space bar, and then slide the toggle switch back
+
+The flashing process should now begin
+
+For debugging, check that the device is in DFU mode
+lsusb must show:
+Bus 005 Device 011: ID 0483:df11 STMicroelectronics STM Device
